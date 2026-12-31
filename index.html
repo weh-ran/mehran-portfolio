@@ -198,7 +198,7 @@
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      background: var(--surface);
+      background: #08090b;
       border: 1px solid var(--line);
       aspect-ratio: 9 / 15.5;
       display: flex;
@@ -217,17 +217,25 @@
       display: none;
     }
 
-    .card-poster {
+    /* VIDEO PREVIEW */
+
+    .card-preview {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform .5s;
+      border: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: #08090b;
     }
 
-    .project-card:hover .card-poster {
-      transform: scale(1.04);
+    .card-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      pointer-events: none;
     }
 
     .card-overlay {
@@ -235,12 +243,13 @@
       inset: 0;
       background: linear-gradient(
         to top,
-        rgba(10,11,14,.94),
-        rgba(10,11,14,.55) 36%,
+        rgba(10,11,14,.96),
+        rgba(10,11,14,.58) 36%,
         rgba(10,11,14,.08) 70%,
-        rgba(10,11,14,.18)
+        rgba(10,11,14,.12)
       );
       pointer-events: none;
+      z-index: 1;
     }
 
     .card-play {
@@ -258,6 +267,8 @@
       place-items: center;
       color: var(--white);
       font-size: 14px;
+      z-index: 2;
+      transition: .25s;
     }
 
     .project-card:hover .card-play {
@@ -273,6 +284,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      pointer-events: none;
     }
 
     .meta-row {
@@ -283,14 +295,14 @@
       font-size: 9px;
       font-weight: 700;
       letter-spacing: .7px;
-      color: rgba(245,245,243,.72);
+      color: rgba(245,245,243,.85);
     }
 
     .category-tag {
       text-transform: uppercase;
       padding: 3px 6px;
       border-radius: 4px;
-      background: rgba(255,255,255,.08);
+      background: rgba(255,255,255,.12);
     }
 
     .card-title {
@@ -429,7 +441,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,.88);
+      background: rgba(0,0,0,.90);
       backdrop-filter: blur(10px);
       display: none;
       align-items: center;
@@ -452,6 +464,10 @@
       box-shadow: 0 24px 64px rgba(0,0,0,.6);
     }
 
+    .modal-card.landscape {
+      width: min(850px,100%);
+    }
+
     .modal-close {
       position: absolute;
       top: 12px;
@@ -470,8 +486,12 @@
 
     .modal-media {
       width: 100%;
-      aspect-ratio: 9 / 14;
+      aspect-ratio: 9 / 16;
       background: #000;
+    }
+
+    .modal-media.landscape {
+      aspect-ratio: 16 / 9;
     }
 
     .modal-media iframe {
@@ -559,29 +579,30 @@
 
 
   <!-- ================================================== -->
-  <!-- بخش نمونه‌کارها | محل قرارگیری تمام ویدئوهای سایت -->
+  <!-- محل قرارگیری ویدئوهای نمونه‌کار -->
+  <!-- برای اضافه کردن ویدئوی جدید، یک کارت را کپی کن -->
   <!-- ================================================== -->
 
   <section class="work-grid" id="work">
 
-    <!-- ================================================ -->
-    <!-- ویدئوهای واقعی تو از اینجا شروع می‌شوند -->
-    <!-- هر ویدئوی جدید را در همین قسمت اضافه کن -->
-    <!-- ================================================ -->
-
 
     <!-- ویدئوی شماره ۱: SCROLLING2 -->
+    <!-- نسبت تصویر: عمودی -->
 
     <article class="project-card"
       data-video="https://player.vimeo.com/video/1259007528"
       data-category="reels"
       data-title="SCROLLING2"
       data-cat="Reels / Shorts"
-      data-desc="Short-form video editing project.">
+      data-desc="Short-form video editing project."
+      data-ratio="portrait">
 
-      <div class="card-poster"
-        style="background:radial-gradient(circle at 50% 35%,#343a31,#15171c 70%);display:grid;place-items:center;color:#c8ff55;font-size:26px;font-weight:800;">
-        SCROLLING2
+      <div class="card-preview">
+        <iframe
+          src="https://player.vimeo.com/video/1259007528?background=1&amp;autoplay=1&amp;muted=1&amp;loop=1&amp;autopause=0"
+          allow="autoplay; fullscreen; picture-in-picture"
+          title="SCROLLING2 preview">
+        </iframe>
       </div>
 
       <div class="card-overlay"></div>
@@ -597,29 +618,23 @@
     </article>
 
 
-    <!-- ================================================= -->
-    <!-- الگوی آماده برای افزودن ویدئوی جدید -->
-    <!--
-      هر بار خواستی ویدئوی جدید اضافه کنی:
-
-      ۱. کل الگوی زیر را کپی کن.
-      ۲. آن را قبل از علامت پایان ویدئوهای واقعی قرار بده.
-      ۳. لینک Vimeo، عنوان و دسته‌بندی را تغییر بده.
-      ۴. علامت‌های توضیحاتی این بخش را پاک نکن.
-    -->
-
-    <!--
+    <!-- ویدئوی شماره ۲: 3 Template_2 -->
+    <!-- نسبت تصویر فعلاً افقی تنظیم شده است -->
 
     <article class="project-card"
-      data-video="لینک ویدئوی Vimeo"
-      data-category="automotive"
-      data-title="عنوان پروژه"
-      data-cat="Automotive"
-      data-desc="توضیحات پروژه به انگلیسی.">
+      data-video="https://player.vimeo.com/video/1259008612"
+      data-category="reels"
+      data-title="3 Template_2"
+      data-cat="Reels / Shorts"
+      data-desc="Video editing project."
+      data-ratio="landscape">
 
-      <div class="card-poster"
-        style="background:radial-gradient(circle,#343a31,#15171c);display:grid;place-items:center;color:#c8ff55;font-size:22px;font-weight:800;">
-        PROJECT NAME
+      <div class="card-preview">
+        <iframe
+          src="https://player.vimeo.com/video/1259008612?background=1&amp;autoplay=1&amp;muted=1&amp;loop=1&amp;autopause=0"
+          allow="autoplay; fullscreen; picture-in-picture"
+          title="3 Template_2 preview">
+        </iframe>
       </div>
 
       <div class="card-overlay"></div>
@@ -627,121 +642,18 @@
 
       <div class="card-info">
         <div class="meta-row">
-          <span class="category-tag">Automotive</span>
+          <span class="category-tag">Reels / Shorts</span>
           <span>VIMEO</span>
         </div>
-        <h2 class="card-title">عنوان پروژه</h2>
-      </div>
-
-    </article>
-
-    -->
-    <article class="project-card"
-data-video="https://player.vimeo.com/video/1259008612"
-data-category="reels"
-data-title="3 Template_2"
-data-cat="Reels / Shorts"
-      data-desc="توضیحات پروژه به انگلیسی.">
-
-      <div class="card-poster"
-        style="background:radial-gradient(circle,#343a31,#15171c);display:grid;place-items:center;color:#c8ff55;font-size:22px;font-weight:800;">
-        PROJECT NAME
-      </div>
-
-      <div class="card-overlay"></div>
-      <div class="card-play">▶</div>
-
-      <div class="card-info">
-        <div class="meta-row">
-          <span class="category-tag">Automotive</span>
-          <span>VIMEO</span>
-        </div>
-        <h2 class="card-title">عنوان پروژه</h2>
-      </div>
-
-    </article>
-
-    <!-- ================================================ -->
-    <!-- پایان محل قرارگیری ویدئوهای واقعی -->
-    <!-- ================================================ -->
-
-
-    <!-- ================================================= -->
-    <!-- پروژه‌های نمایشی فعلی سایت (Demo Projects) -->
-    <!-- این کارت‌ها ویدئوی واقعی ندارند. -->
-    <!-- ================================================= -->
-
-
-    <article class="project-card"
-      data-category="realestate reels"
-      data-title="Malibu Modern Villa"
-      data-cat="Real Estate"
-      data-desc="Demo project. Video coming soon."
-      data-img="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85">
-
-      <img class="card-poster"
-        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85"
-        alt="Modern villa">
-
-      <div class="card-overlay"></div>
-      <div class="card-play">▶</div>
-
-      <div class="card-info">
-        <div class="meta-row">
-          <span class="category-tag">Real Estate</span>
-          <span>SOON</span>
-        </div>
-        <h2 class="card-title">Malibu Modern Villa</h2>
+        <h2 class="card-title">3 Template_2</h2>
       </div>
     </article>
 
 
-    <article class="project-card"
-      data-category="automotive reels"
-      data-title="Ferrari SF90 Cinematic Edit"
-      data-cat="Automotive"
-      data-desc="Demo project. Video coming soon."
-      data-img="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=85">
+    <!-- ================================================== -->
+    <!-- پایان محل قرارگیری ویدئوهای نمونه‌کار -->
+    <!-- ================================================== -->
 
-      <img class="card-poster"
-        src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=85"
-        alt="Sports car">
-
-      <div class="card-overlay"></div>
-      <div class="card-play">▶</div>
-
-      <div class="card-info">
-        <div class="meta-row">
-          <span class="category-tag">Automotive</span>
-          <span>SOON</span>
-        </div>
-        <h2 class="card-title">Ferrari SF90 Cinematic Edit</h2>
-      </div>
-    </article>
-
-
-    <article class="project-card"
-      data-category="realestate"
-      data-title="Dubai Penthouse Reveal"
-      data-cat="Real Estate"
-      data-desc="Demo project. Video coming soon."
-      data-img="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85">
-
-      <img class="card-poster"
-        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
-        alt="Luxury penthouse">
-
-      <div class="card-overlay"></div>
-      <div class="card-play">▶</div>
-
-      <div class="card-info">
-        <div class="meta-row">
-          <span class="category-tag">Real Estate</span>
-          <span>SOON</span>
-        </div>
-        <h2 class="card-title">Dubai Penthouse Reveal</h2>
-      </div>
-    </article>
 
   </section>
 
@@ -767,6 +679,7 @@ data-cat="Reels / Shorts"
       <span class="service-chip">Color Grading</span>
     </div>
   </section>
+
 
   <!-- CONTACT -->
 
@@ -796,6 +709,7 @@ data-cat="Reels / Shorts"
 
 </main>
 
+
 <!-- BOTTOM NAV -->
 
 <nav class="bottom-nav">
@@ -805,18 +719,19 @@ data-cat="Reels / Shorts"
   <a class="nav-link cta" href="#contact">Contact ↗</a>
 </nav>
 
+
 <!-- VIDEO MODAL -->
 
 <div class="modal-backdrop" id="previewModal"
   role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 
-  <div class="modal-card">
+  <div class="modal-card" id="modalCard">
 
     <button class="modal-close" id="modalClose" aria-label="Close preview">
       ×
     </button>
 
-    <div class="modal-media">
+    <div class="modal-media" id="modalMedia">
       <iframe
         id="modalVideo"
         src="about:blank"
@@ -840,8 +755,12 @@ data-cat="Reels / Shorts"
   </div>
 </div>
 
+
 <script>
+
+  // ==================================================
   // FILTERS
+  // ==================================================
 
   const pills = document.querySelectorAll('.filter-pill');
   const cards = document.querySelectorAll('.project-card');
@@ -866,11 +785,16 @@ data-cat="Reels / Shorts"
     });
   });
 
+
+  // ==================================================
   // VIDEO MODAL
+  // ==================================================
 
   const modal = document.getElementById('previewModal');
   const modalVideo = document.getElementById('modalVideo');
   const modalClose = document.getElementById('modalClose');
+  const modalCard = document.getElementById('modalCard');
+  const modalMedia = document.getElementById('modalMedia');
 
   cards.forEach(card => {
 
@@ -878,7 +802,6 @@ data-cat="Reels / Shorts"
 
       const videoUrl = card.dataset.video;
 
-      // Only cards with a video can open the player.
       if (!videoUrl) return;
 
       document.getElementById('modalCat').textContent =
@@ -890,8 +813,20 @@ data-cat="Reels / Shorts"
       document.getElementById('modalDesc').textContent =
         card.dataset.desc || '';
 
+      // تشخیص افقی یا عمودی بودن ویدئو
+
+      const isLandscape = card.dataset.ratio === 'landscape';
+
+      modalMedia.classList.toggle('landscape', isLandscape);
+      modalCard.classList.toggle('landscape', isLandscape);
+
+      // باز کردن ویدئوی اصلی
+
+      const separator = videoUrl.includes('?') ? '&' : '?';
+
       modalVideo.src =
-        videoUrl + '?autoplay=1&title=0&byline=0&portrait=0';
+        videoUrl + separator +
+        'autoplay=1&title=0&byline=0&portrait=0';
 
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -900,13 +835,17 @@ data-cat="Reels / Shorts"
 
   });
 
-  // CLOSE AND STOP VIDEO
+
+  // ==================================================
+  // CLOSE MODAL AND STOP VIDEO
+  // ==================================================
 
   function closeModal() {
 
     modal.classList.remove('open');
 
-    // Reset iframe to stop playback.
+    // متوقف کردن ویدئوی اصلی
+
     modalVideo.src = 'about:blank';
 
     document.body.style.overflow = '';
@@ -927,7 +866,10 @@ data-cat="Reels / Shorts"
     }
   });
 
+
+  // ==================================================
   // BOTTOM NAV
+  // ==================================================
 
   const navLinks = document.querySelectorAll(
     '.bottom-nav .nav-link:not(.cta)'
@@ -941,6 +883,7 @@ data-cat="Reels / Shorts"
 
     });
   });
+
 </script>
 
 </body>
