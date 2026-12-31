@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0e11">
+  <meta name="description" content="MehraN — Automotive & Real Estate Short-Form Video Editing Portfolio.">
+  <title>MehraN — Video Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0e11;
+      --surface: #15171c;
+      --surface-hover: #1c1f26;
+      --line: rgba(255, 255, 255, 0.08);
+      --muted: #9aa0a6;
+      --white: #f5f5f3;
+      --accent: #c8ff55;
+      --accent-dark: #0d0e11;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 100px; /* space for floating bottom nav */
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .wrap {
+      width: min(1100px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      height: 68px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(13, 14, 17, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 40;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .wordmark {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .wordmark .arrow {
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .status {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(200, 255, 85, 0.6);
+    }
+
+    .header-cta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: all 0.2s ease;
+    }
+
+    .header-cta:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 7vw, 68px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: var(--muted);
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 520px;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-hover);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Work Grid - 2 Columns on Mobile! */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+    }
+
+    .project-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      aspect-ratio: 9 / 15.5;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      border-color: rgba(200, 255, 85, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .card-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .project-card:hover .card-poster {
+      transform: scale(1.04);
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 11, 14, 0.94) 0%,
+        rgba(10, 11, 14, 0.55) 36%,
+        rgba(10, 11, 14, 0.08) 70%,
+        rgba(10, 11, 14, 0.18) 100%
+      );
+      pointer-events: none;
+    }
+
+    .card-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -65%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(13, 14, 17, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-size: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .project-card:hover .card-play {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+      transform: translate(-50%, -65%) scale(1.08);
+    }
+
+    .card-info {
+      position: relative;
+      z-index: 2;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .views-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .views-badge .tri {
+      font-size: 8px;
+      color: var(--accent);
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: rgba(245, 245, 243, 0.72);
+    }
+
+    .category-tag {
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    /* About & Services */
+    .section-block {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--accent);
+      margin: 0 0 12px;
+      text-transform: uppercase;
+    }
+
+    .section-block h2 {
+      font-size: clamp(26px, 5.5vw, 46px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      margin: 0 0 16px;
+    }
+
+    .section-block h2 span {
+      color: var(--muted);
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+      max-width: 560px;
+      margin: 0 0 22px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+    }
+
+    .stat-card span {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .services-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .service-chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #d6d8dc;
+    }
+
+    /* Contact */
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 14px 22px;
+      border-radius: 10px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--white);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 14px 22px;
+      border-radius: 10px;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Floating Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: rgba(21, 23, 28, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 50;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-link {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-link.cta {
+      color: var(--accent-dark);
+      background: var(--accent);
+    }
+
+    /* Video Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(390px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(13, 14, 17, 0.72);
+      color: var(--white);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      background: #000;
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-play-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .modal-play-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--accent-dark);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      padding-left: 3px;
+    }
+
+    .modal-body {
+      padding: 16px 18px 20px;
+    }
+
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .modal-desc {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    @media (min-width: 760px) {
+      .site-header {
+        padding-inline: max(32px, calc((100vw - 1100px) / 2));
+      }
+      .work-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .card-title {
+        font-size: 14px;
+      }
+      .stats-row {
+        max-width: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-group">
+      <a class="wordmark" href="#top">MehraN <span class="arrow">↗</span></a>
+      <span class="status"><span class="status-dot"></span> AVAILABLE FOR WORK</span>
+    </div>
+    <a class="header-cta" href="#contact">BOOK EDIT</a>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <h1>VIDEOS THAT<br><span>MAKE AN IMPACT.</span></h1>
+      <p class="hero-sub">Automotive &amp; Luxury Real Estate Video Editor — crafting high-retention vertical reels &amp; shorts built for social media growth.</p>
+
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="filter-pill active" data-filter="all">All Works</button>
+        <button class="filter-pill" data-filter="automotive">Automotive</button>
+        <button class="filter-pill" data-filter="realestate">Luxury Real Estate</button>
+        <button class="filter-pill" data-filter="reels">Reels / Shorts</button>
+      </div>
+    </section>
+
+    <section class="work-grid" id="work" aria-label="Selected vertical video projects">
+      <!-- Project 1 -->
+      <article class="project-card" data-category="automotive reels"
+        data-title="Porsche 911 Night Run"
+        data-cat="Automotive • 0:25"
+        data-views="1.2M Views"
+        data-desc="High-speed night edit with beat-synced speed ramps, crisp sound design, and moody color grading tailored for Instagram Reels retention."
+        data-img="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85">
+        <img class="card-poster" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Porsche 911 Night Run">
+        <div class="card-overlay"></div>
+        <div class="card-play">▶</div>
+        <div class="card-info">
+          <span class="views-badge"><span class="tri">▶</span> 1.2M Views</span>
+          <div class="meta-row">
+            <span class="category-tag">Automotive</span>
+            <span>0:25</span>
+          </div>
+          <h2 class="card-title">Porsche 911 Night Run</h2>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card" data-category="realestate reels"
+        data-title="Malibu Modern Villa"
+        data-cat="Real Estate • 0:30"
+        data-views="850K Views"
+        data-desc="Clean architectural pacing with smooth whip transitions, dynamic text callouts, and warm luxury color grading for a high-ticket listing."
+        data-img="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85">
+        <img class="card-poster" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85" alt="Malibu Modern Villa">
+        <div class="card-overlay"></div>
+        <div class="card-play">▶</div>
+        <div class="card-info">
+          <span class="views-badge"><span class="tri">▶</span> 850K Views</span>
+          <div class="meta-row">
+            <span class="category-tag">Real Estate</span>
+            <span>0:30</span>
+          </div>
+          <h2 class="card-title">Malibu Modern Villa</h2>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-card" data-category="automotive reels"
+        data-title="Ferrari SF90 Cinematic Edit"
+        data-cat="Automotive • 0:35"
+        data-views="2.4M Views"
+        data-desc="Aggressive hook in the first 2 seconds, exhaust-note audio layering, and kinetic typography optimized for dealership Instagram growth."
+        data-img="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=85">
+        <img class="card-poster" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=85" alt="Ferrari SF90 Cinematic Edit">
+        <div class="card-overlay"></div>
+        <div class="card-play">▶</div>
+        <div class="card-info">
+          <span class="views-badge"><span class="tri">▶</span> 2.4M Views</span>
+          <div class="meta-row">
+            <span class="category-tag">Automotive</span>
+            <span>0:35</span>
+          </div>
+          <h2 class="card-title">Ferrari SF90 Cinematic Edit</h2>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="project-card" data-category="realestate"
+        data-title="Dubai Penthouse Reveal"
+        data-cat="Real Estate • 0:40"
+        data-views="1.1M Views"
+        data-desc="Luxury vertical tour built to hold viewer attention through the final reveal, complete with motion-tracked labels and clean sound design."
+        data-img="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85">
+        <img class="card-poster" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Dubai Penthouse Reveal">
+        <div class="card-overlay"></div>
+        <div class="card-play">▶</div>
+        <div class="card-info">
+          <span class="views-badge"><span class="tri">▶</span> 1.1M Views</span>
+          <div class="meta-row">
+            <span class="category-tag">Real Estate</span>
+            <span>0:40</span>
+          </div>
+          <h2 class="card-title">Dubai Penthouse Reveal</h2>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block" id="about">
+      <p class="section-label">About MehraN</p>
+      <h2>Fast pacing. <span>Clean visual storytelling.</span></h2>
+      <p class="about-text">
+        I'm MehraN (@weh_ran), an independent video editor partnering with automotive dealerships, real estate brokers, and creators worldwide to turn raw footage into scroll-stopping short-form videos.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <strong>50M+</strong>
+          <span>Views Generated</span>
+        </div>
+        <div class="stat-card">
+          <strong>150+</strong>
+          <span>Reels Edited</span>
+        </div>
+        <div class="stat-card">
+          <strong>48h</strong>
+          <span>Avg. Turnaround</span>
+        </div>
+      </div>
+
+      <div class="services-list">
+        <span class="service-chip">Instagram Reels &amp; TikTok</span>
+        <span class="service-chip">Automotive Showcases</span>
+        <span class="service-chip">Luxury Real Estate Tours</span>
+        <span class="service-chip">Speed Ramps &amp; Sound Design</span>
+        <span class="service-chip">Color Grading</span>
+      </div>
+    </section>
+
+    <section class="section-block" id="contact">
+      <p class="section-label">Let's Work Together</p>
+      <h2>Ready to elevate <span>your next reel?</span></h2>
+      <p class="about-text">Send a DM on Instagram or drop an email with your project details. Available for single edits and monthly retainer packages.</p>
+      <div class="contact-actions">
+        <a class="btn-primary" href="https://instagram.com/weh_ran" target="_blank" rel="noopener">DM @weh_ran ↗</a>
+        <a class="btn-secondary" href="mailto:hello@mehran.edit">Send Email</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <a class="nav-link active" href="#top">Home</a>
+    <a class="nav-link" href="#work">Works</a>
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link cta" href="#contact">Contact ↗</a>
+  </nav>
+
+  <!-- Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close preview">×</button>
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="">
+        <div class="modal-play-hint">
+          <div class="modal-play-circle">▶</div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.6px;color:#fff;">Replace with your MP4 / Vimeo link</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span id="modalCat"></span>
+          <span id="modalViews"></span>
+        </div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-desc" id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Filter logic
+    const pills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('.project-card');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        const filter = pill.dataset.filter;
+
+        cards.forEach(card => {
+          const cats = card.dataset.category || '';
+          if (filter === 'all' || cats.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal preview logic
+    const modal = document.getElementById('previewModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalImg = document.getElementById('modalImg');
+    const modalCat = document.getElementById('modalCat');
+    const modalViews = document.getElementById('modalViews');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalImg.src = card.dataset.img;
+        modalImg.alt = card.dataset.title;
+        modalCat.textContent = card.dataset.cat;
+        modalViews.textContent = card.dataset.views;
+        modalTitle.textContent = card.dataset.title;
+        modalDesc.textContent = card.dataset.desc;
+        modal.classList.add('open');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+
+    // Active bottom nav highlight on click
+    const navLinks = document.querySelectorAll('.bottom-nav .nav-link:not(.cta)');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
